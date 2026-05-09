@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medi-K | Asistente preventivo de salud</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(14, 165, 233, 0.32),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at top right,
+            rgba(37, 99, 235, 0.22),
+            transparent 35%
+          ),
+          linear-gradient(135deg, #eef8ff, #ffffff 55%, #e6f5ff);
+        color: #071826;
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: auto;
+        padding: 32px 24px 60px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid #d7ecf8;
+        border-radius: 28px;
+        padding: 18px 24px;
+        box-shadow: 0 20px 50px rgba(15, 64, 110, 0.08);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #0b5cad, #16b6d9);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-size: 28px;
+        box-shadow: 0 12px 30px rgba(11, 92, 173, 0.25);
+      }
+
+      .brand h1 {
+        font-size: 26px;
+        color: #073b63;
+      }
+
+      .brand p {
+        color: #5a6b7a;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .btn {
+        background: #071826;
+        color: white;
+        text-decoration: none;
+        padding: 13px 20px;
+        border-radius: 999px;
+        font-weight: 800;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+        padding: 80px 0 50px;
+      }
+
+      .pill {
+        display: inline-block;
+        background: white;
+        border: 1px solid #bfdbfe;
+        color: #0b5cad;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 800;
+        margin-bottom: 24px;
+        box-shadow: 0 10px 30px rgba(15, 64, 110, 0.08);
+      }
+
+      .hero h2 {
+        font-size: clamp(44px, 6vw, 76px);
+        line-height: 0.95;
+        letter-spacing: -2px;
+        max-width: 850px;
+      }
+
+      .hero p {
+        margin-top: 24px;
+        font-size: 20px;
+        line-height: 1.7;
+        color: #475569;
+        max-width: 680px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 14px;
+        margin-top: 32px;
+        flex-wrap: wrap;
+      }
+
+      .primary {
+        background: linear-gradient(135deg, #0b5cad, #13a6c8);
+        color: white;
+        padding: 16px 24px;
+        border-radius: 18px;
+        text-decoration: none;
+        font-weight: 900;
+        box-shadow: 0 18px 40px rgba(11, 92, 173, 0.22);
+      }
+
+      .secondary {
+        background: white;
+        color: #0b5cad;
+        padding: 16px 24px;
+        border-radius: 18px;
+        text-decoration: none;
+        font-weight: 900;
+        border: 1px solid #bfdbfe;
+      }
+
+      .warning {
+        margin-top: 28px;
+        background: #fff7ed;
+        color: #92400e;
+        border: 1px solid #fed7aa;
+        padding: 16px;
+        border-radius: 22px;
+        line-height: 1.6;
+        max-width: 720px;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid white;
+        border-radius: 34px;
+        padding: 20px;
+        box-shadow: 0 30px 80px rgba(15, 64, 110, 0.14);
+      }
+
+      .screen {
+        background: #071826;
+        color: white;
+        border-radius: 26px;
+        padding: 26px;
+      }
+
+      .screen small {
+        color: #9ddaf3;
+        font-weight: 800;
+      }
+
+      .screen h3 {
+        font-size: 32px;
+        margin-top: 6px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .stat {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        padding: 16px;
+      }
+
+      .stat span {
+        display: block;
+        color: #cbd5e1;
+        font-size: 13px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 30px;
+        margin-top: 8px;
+      }
+
+      .card {
+        margin-top: 18px;
+        background: white;
+        color: #071826;
+        border-radius: 20px;
+        padding: 18px;
+      }
+
+      .card h4 {
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: #475569;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 40px;
+      }
+
+      .feature {
+        background: white;
+        border: 1px solid #d7ecf8;
+        border-radius: 28px;
+        padding: 24px;
+        box-shadow: 0 20px 45px rgba(15, 64, 110, 0.06);
+      }
+
+      .feature h3 {
+        color: #0b5cad;
+        margin-bottom: 10px;
+        font-size: 22px;
+      }
+
+      .feature p {
+        color: #475569;
+        line-height: 1.7;
+        font-size: 16px;
+        margin: 0;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .features,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 16px;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <nav>
+        <div class="brand">
+          <div class="logo">✚</div>
+          <div>
+            <h1>Medi-K</h1>
+            <p>Prevención inteligente con IA</p>
+          </div>
+        </div>
+        <a class="btn" href="#demo">Ver propuesta</a>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <div class="pill">Proyecto hackathon · Salud preventiva</div>
+          <h2>Tu memoria preventiva de salud, organizada con IA.</h2>
+          <p>
+            <strong>Medi-K</strong> ayuda a registrar síntomas, detectar
+            patrones y generar resúmenes claros para que una persona llegue
+            mejor preparada con un profesional de salud.
+          </p>
+
+          <div class="actions">
+            <a class="primary" href="#demo">Explorar Medi-K</a>
+            <a class="secondary" href="#features">¿Qué hace?</a>
+            <a
+              class="secondary"
+              href="https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:8133"
+              target="_blank"
+            >
+              Ver agente IA
+            </a>
+            <a
+              class="secondary"
+              href="http://127.0.0.1:8133/docs"
+              target="_blank"
+            >
+              Ver API
+            </a>
+          </div>
+
+          <div class="warning">
+            <strong>Importante:</strong> Medi-K no diagnostica, no receta y no
+            reemplaza a un médico. Su función es organizar información, detectar
+            patrones y apoyar la prevención.
+          </div>
+        </div>
+
+        <div class="panel" id="demo">
+          <div class="screen">
+            <small>Panel preventivo</small>
+            <h3>Medi-K Overview</h3>
+
+            <div class="stats">
+              <div class="stat">
+                <span>Registros</span>
+                <strong>12</strong>
+              </div>
+              <div class="stat">
+                <span>Intensidad</span>
+                <strong>6.8</strong>
+              </div>
+              <div class="stat">
+                <span>Nivel</span>
+                <strong>Medio</strong>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4>Patrón detectado</h4>
+              <p>
+                Dolor de cabeza repetido junto con pocas horas de sueño y estrés
+                alto. Se recomienda monitorear y preparar un resumen para
+                consulta.
+              </p>
+            </div>
+
+            <div class="card">
+              <h4>Acción sugerida</h4>
+              <p>
+                Generar reporte preventivo con duración, intensidad, síntomas
+                relacionados y preguntas para el médico.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="feature">
+          <h3>Registro preventivo</h3>
+          <p>
+            Guarda síntomas, intensidad, duración, sueño, estado de ánimo y
+            notas importantes.
+          </p>
+        </div>
+
+        <div class="feature">
+          <h3>Análisis con IA</h3>
+          <p>
+            Ayuda a encontrar patrones repetidos para prevenir descuidos antes
+            de que se ignoren.
+          </p>
+        </div>
+
+        <div class="feature">
+          <h3>Resumen para consulta</h3>
+          <p>
+            Genera información clara para explicarle mejor tu situación a un
+            profesional de salud.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
